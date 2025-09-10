@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BlockGanador — IA en tu web</title>
+  <meta name="description" content="BlockGanador.com — Landing profesional con chat IA que corre 100% en tu navegador (sin pagar servidores)." />
+  <!-- Tailwind Play CDN (rápido para empezar) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Tipografía base agradable */
+    :root { --ring: 0 0% 10%; }
+    ::selection { background: #dbeafe; }
+    .glass { backdrop-filter: blur(8px); background: rgba(255,255,255,.7); }
+  </style>
+  <!-- Habilita aislamiento de origen vía Service Worker para modelos grandes -->
+  <script src="https://unpkg.com/coi-serviceworker"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-white to-slate-100 text-slate-800">
+  <!-- Header -->
+  <header class="sticky top-0 z-10 bg-white/80 backdrop-blur border-b">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-2xl bg-black"></div>
+        <span class="font-semibold tracking-tight">BlockGanador</span>
+      </div>
+      <nav class="text-sm hidden sm:flex gap-6 text-slate-600">
+        <a href="#features" class="hover:text-black">Características</a>
+        <a href="#demo" class="hover:text-black">Demo</a>
+        <a href="#faq" class="hover:text-black">FAQ</a>
+      </nav>
+      <a href="#demo" class="px-4 py-2 rounded-xl bg-black text-white text-sm">Probar BlockGanador</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="max-w-6xl mx-auto px-4 pt-14 pb-10">
+    <div class="grid md:grid-cols-2 items-center gap-10">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight">Lanza tu web con IA <span class="text-slate-500">gratis y en minutos</span></h1>
+        <p class="mt-4 text-slate-600 max-w-prose">Esta plantilla corre 100% en el navegador con <strong>WebLLM</strong>, así que no pagas servidores. Sube este archivo a GitHub Pages y tendrás tu web profesional con chat IA.</p>
+        <div class="mt-6 flex gap-3">
+          <a href="#demo" class="px-5 py-3 rounded-xl bg-black text-white">Probar el chat</a>
+          <a id="btnCopy" class="px-5 py-3 rounded-xl border">Copiar esta plantilla</a>
+        </div>
+        <p class="text-xs text-slate-500 mt-3">Nota: el primer uso descarga el modelo en tu navegador (puede tardar y ocupar cientos de MB).
+        </p>
+      </div>
+      <div class="rounded-2xl border shadow-sm p-4 bg-white">
+        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop" alt="UI preview" class="rounded-xl w-full h-64 object-cover"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="max-w-6xl mx-auto px-4 py-10">
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="p-5 rounded-2xl border bg-white">
+        <h3 class="font-semibold">Cero coste</h3>
+        <p class="text-sm text-slate-600 mt-1">Alojamiento gratis con GitHub Pages. La IA corre en el navegador.</p>
+      </div>
+      <div class="p-5 rounded-2xl border bg-white">
+        <h3 class="font-semibold">Listo para marca</h3>
+        <p class="text-sm text-slate-600 mt-1">Edita textos, colores y logos sin tocar frameworks complejos.</p>
+      </div>
+      <div class="p-5 rounded-2xl border bg-white">
+        <h3 class="font-semibold">Privado</h3>
+        <p class="text-sm text-slate-600 mt-1">Las preguntas no salen de tu dispositivo; ideal para demos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo Chat -->
+  <section id="demo" class="max-w-6xl mx-auto px-4 py-12">
+    <div class="grid lg:grid-cols-2 gap-8 items-start">
+      <div class="space-y-4">
+        <h2 class="text-2xl font-bold">Demo: Chat IA en el navegador</h2>
+        <ol class="list-decimal list-inside text-slate-600 text-sm space-y-1">
+          <li>Pulsa <strong>Cargar modelo</strong>. La primera vez descargará el modelo (tarda).</li>
+          <li>Escribe un mensaje y pulsa <strong>Enviar</strong>.</li>
+          <li>El modelo responde localmente. Sin claves ni pagos.</li>
+        </ol>
+        <div class="rounded-2xl border p-4 bg-white space-y-3">
+          <div class="flex gap-2 items-center">
+            <button id="btnLoad" class="px-3 py-2 rounded-xl bg-black text-white text-sm">Cargar modelo</button>
+            <span id="status" class="text-xs text-slate-500">Modelo: no cargado</span>
+          </div>
+          <div id="messages" class="h-64 overflow-y-auto space-y-3 pr-1 border rounded-xl p-3 bg-slate-50 text-sm"></div>
+          <div class="flex gap-2">
+            <input id="input" class="flex-1 border rounded-xl px-3 py-2" placeholder="Escribe tu mensaje…"/>
+            <button id="btnSend" class="px-4 py-2 rounded-xl border" disabled>Enviar</button>
+          </div>
+          <p class="text-xs text-slate-500">Calidad de respuesta limitada comparada con modelos de pago, pero es 100% gratis.</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border p-6 bg-white">
+        <h3 class="font-semibold">Cómo publicar GRATIS</h3>
+        <ol class="list-decimal list-inside text-slate-700 text-sm space-y-2 mt-2">
+          <li>Crea una cuenta en <strong>GitHub</strong>.</li>
+          <li>Haz un repositorio llamado <code>blockganador</code>.</li>
+          <li>Sube este archivo <code>index.html</code> (el que estás viendo ahora).</li>
+          <li>Ve a <em>Settings → Pages</em> y elige <em>Deploy from a branch</em> → <code>main</code>.</li>
+          <li>En 1–2 minutos tendrás una URL pública gratuita.</li>
+        </ol>
+        <p class="text-xs text-slate-500 mt-3">Opcional: personaliza textos, colores y añade tu dominio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="max-w-6xl mx-auto px-4 py-12">
+    <h2 class="text-2xl font-bold">FAQ</h2>
+    <div class="mt-4 grid md:grid-cols-2 gap-6">
+      <div class="p-5 rounded-2xl border bg-white">
+        <p class="font-medium">¿Necesito pagar algo?</p>
+        <p class="text-sm text-slate-600 mt-1">No. Hosting con GitHub Pages y la IA corre en el navegador con WebLLM (gratis). El primer uso descarga el modelo al navegador.</p>
+      </div>
+      <div class="p-5 rounded-2xl border bg-white">
+        <p class="font-medium">¿Puedo mejorar la calidad de la IA?</p>
+        <p class="text-sm text-slate-600 mt-1">Sí, más adelante puedes conectar una API de pago (OpenAI/Anthropic) o usar modelos locales más grandes. Pero para empezar, esto es suficiente.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t py-8 text-center text-xs text-slate-500">© <span id="year"></span> BlockGanador — Hecho con ❤️</footer>
+
+  <!-- WebLLM: corre un modelo LLM en el navegador. -->
+  <script type="module">
+    import { CreateMLCEngine } from "https://esm.run/@mlc-ai/web-llm";
+
+    const statusEl = document.getElementById('status');
+    const btnLoad = document.getElementById('btnLoad');
+    const btnSend = document.getElementById('btnSend');
+    const input = document.getElementById('input');
+    const messages = document.getElementById('messages');
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    let engine = null;
+
+    // Avisos rápidos: hay que abrir por http(s) y tener navegador compatible
+    if (!location.protocol.startsWith('http')) {
+      statusEl.textContent = '⚠️ Abre este archivo a través de http:// o https:// (no con doble clic). Sube a GitHub Pages o usa un servidor local.';
+      btnLoad.disabled = true;
+    }
+    if (!('gpu' in navigator)) {
+      statusEl.textContent = '⚠️ Tu navegador no tiene WebGPU disponible. Usa Chrome/Edge actualizados.';
+    }
+    let history = [
+      { role: 'system', content: 'Eres un asistente breve y útil para una landing.' }
+    ];
+
+    function addBubble(text, role) {
+      const wrap = document.createElement('div');
+      wrap.className = `p-3 rounded-2xl ${role==='user' ? 'bg-white border self-end' : 'bg-slate-200'}`;
+      wrap.innerText = text;
+      messages.appendChild(wrap);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    btnLoad.addEventListener('click', async () => {
+      if (engine) return;
+      btnLoad.disabled = true;
+      statusEl.textContent = 'Descargando modelo 1B… (primera vez puede tardar y bajar cientos de MB)';
+      try {
+        engine = await CreateMLCEngine({
+          // Modelo pequeño para navegador. Puedes cambiar a otro prebuild de WebLLM si tu equipo soporta.
+          model: 'Llama-3.2-1B-Instruct-q4f16_1-MLC'
+        });
+        statusEl.textContent = 'Modelo cargado ✔️';
+        btnSend.disabled = false;
+      } catch (e) {
+        console.error(e);
+        statusEl.textContent = 'Error cargando el modelo';
+        btnLoad.disabled = false;
+      }
+    });
+
+    btnSend.addEventListener('click', async () => {
+      if (!engine) return alert('Primero, pulsa "Cargar modelo"');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      addBubble(text, 'user');
+      history.push({ role: 'user', content: text });
+
+      addBubble('Pensando…', 'assistant');
+      const thinking = messages.lastChild;
+      try {
+        const res = await engine.chat.completions.create({
+          messages: history,
+          temperature: 0.2
+        });
+        const reply = res?.choices?.[0]?.message?.content || 'Sin respuesta';
+        thinking.remove();
+        addBubble(reply, 'assistant');
+        history.push({ role: 'assistant', content: reply });
+      } catch (e) {
+        thinking.remove();
+        addBubble('Error generando respuesta', 'assistant');
+      }
+    });
+
+    // Botón copiar plantilla
+    document.getElementById('btnCopy').addEventListener('click', async () => {
+      try {
+        const html = document.documentElement.outerHTML;
+        await navigator.clipboard.writeText('<!doctype html>\n' + html);
+        alert('Plantilla copiada al portapapeles. Pega en un archivo index.html');
+      } catch { alert('No se pudo copiar automáticamente.'); }
+    });
+  </script>
+</body>
+</html>
